@@ -1,0 +1,35 @@
+# GitHub Actions: Tự động cập nhật trạng thái UC khi PR được merge
+name: Update Requirement Status on PR Merge
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  update-status:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract linked issues from PR
+        id: extract
+        run: |
+          BODY="${{ github.event.pull_request.body }}"
+          ISSUES=$(echo "$BODY" | grep -oP '(?:close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved)\s+#\d+' | grep -oP '#\d+' | sed 's/#//' | tr '\n' ',' | sed 's/,$//')
+          echo "issues=$ISSUES" >> $GITHUB_OUTPUT
+
+      - name: Move issues to In Review
+        if: steps.extract.outputs.issues != ''
+        run: |
+          IFS=',' read -ra ISSUE_ARRAY <<< "${{ steps.extract.outputs.issues }}"
+          for ISSUE in "${ISSUE_ARRAY[@]}"; do
+            ITEM_ID=$(gh project item-list \
+              --owner "$GITHUB_REPOSITORY_OWNER" --number 1 \
+              --format json \
+              --jq ".items[] | select(.content.number==$ISSUE) | .id")
+            if [ -n "$ITEM_ID" ]; then
+              echo "Found project item $ITEM_ID for issue #$ISSUE"
+              # Cập nhật Status field sang In Review (cần --project-id và --field-id thực tế của Project)
+            fi
+          done
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

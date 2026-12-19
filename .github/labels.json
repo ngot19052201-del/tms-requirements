@@ -1,0 +1,27 @@
+[
+  { "name": "feature", "color": "0E8A16", "description": "FEAT — Tính năng sản phẩm" },
+  { "name": "use-case", "color": "1D76DB", "description": "UC — Ca sử dụng" },
+  { "name": "non-functional", "color": "F9D0C4", "description": "SUPL — Yêu cầu phi chức năng" },
+  { "name": "bug", "color": "D73A4A", "description": "Bug report" },
+  { "name": "change-request", "color": "B60205", "description": "CR — Yêu cầu thay đổi" },
+
+  { "name": "NEED-01", "color": "0B2E59", "description": "Tự động hóa đăng ký môn" },
+  { "name": "NEED-02", "color": "0B2E59", "description": "Minh bạch thông tin đào tạo" },
+  { "name": "NEED-03", "color": "0B2E59", "description": "Cảnh báo học vụ sớm" },
+
+  { "name": "P0-Critical", "color": "B60205", "description": "Must-have, blocker" },
+  { "name": "P1-High", "color": "D93F0B", "description": "Must-have (nhưng không blocker)" },
+  { "name": "P2-Medium", "color": "FBCA04", "description": "Should-have" },
+  { "name": "P3-Low", "color": "0E8A16", "description": "Could-have / Nice-to-have" },
+
+  { "name": "needs-analysis", "color": "5319E7", "description": "Cần BA phân tích" },
+  { "name": "ready-for-dev", "color": "006B75", "description": "Đã sẵn sàng để dev code" },
+  { "name": "in-progress", "color": "FBCA04", "description": "Đang được thực hiện" },
+  { "name": "blocked", "color": "D73A4A", "description": "Bị chặn bởi dependency" },
+
+  { "name": "FURPS-F", "color": "BFDADC", "description": "Functionality" },
+  { "name": "FURPS-U", "color": "BFDADC", "description": "Usability" },
+  { "name": "FURPS-R", "color": "BFDADC", "description": "Reliability" },
+  { "name": "FURPS-P", "color": "BFDADC", "description": "Performance" },
+  { "name": "FURPS-S", "color": "BFDADC", "description": "Supportability" }
+]

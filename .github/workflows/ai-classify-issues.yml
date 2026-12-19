@@ -1,0 +1,29 @@
+# GitHub Actions: Dùng LLM API để tự động phân loại issue mới
+name: AI Classify New Issues
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  classify:
+    if: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Classify with LLM
+        run: |
+          RESPONSE=$(curl -s https://api.anthropic.com/v1/messages \
+            -H "x-api-key: $ANTHROPIC_API_KEY" \
+            -H "anthropic-version: 2023-06-01" \
+            -H "content-type: application/json" \
+            -d '{
+              "model": "claude-sonnet-4-20250514",
+              "max_tokens": 200,
+              "messages": [{
+                "role": "user",
+                "content": "Analyze this issue title and body. Return ONLY a JSON object with: type (feature/use-case/bug/non-functional/change-request), priority (P0/P1/P2/P3), need_id (NEED-01/02/03 or null), furps_type (F/U/R/P/S or null). Issue: ${{ github.event.issue.title }} ${{ github.event.issue.body }}"
+              }]
+            }')
+          echo "LLM Response: $RESPONSE"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
