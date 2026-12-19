@@ -35,9 +35,9 @@
 - Mỗi PR (Pull Request) phải mention ít nhất 1 issue (ví dụ: `Closes #12`).
 - Ma trận truy vết tổng quan được duy trì tại [docs/Traceability.md](docs/Traceability.md).
 
-### Liên kết nhanh (cập nhật `<OWNER>` bằng tài khoản GitHub của bạn)
+### Liên kết nhanh
 
-- [Kanban Board](https://github.com/ngot19052201-del/tms-requirements/projects/1)
+- [Kanban Board](https://github.com/users/ngot19052201-del/projects/1/views/2)
 - [Issue Templates](https://github.com/ngot19052201-del/tms-requirements/issues/new/choose)
 - [Ma trận Traceability](docs/Traceability.md)
 
